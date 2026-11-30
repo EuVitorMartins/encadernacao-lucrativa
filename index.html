@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#332d54">
+
+  <title>Cada Profissão, Uma Capa | Encadernação Lucrativa</title>
+
+  <meta
+    name="description"
+    content="Mais de 260 capas e mais de 60 miolos em um único catálogo interativo. Conheça a coleção digital da Encadernação Lucrativa para agendas e cadernos personalizados."
+  >
+
+  <!-- Estilos gerais, faixa de oferta e hero -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Faixa com os números e demonstração no celular -->
+  <link rel="stylesheet" href="demonstracao.css">
+
+  <!-- Data da oferta e carrossel de capas -->
+  <script src="script.js" defer></script>
+
+  <!-- Demonstração automática de cinco passos -->
+  <script src="demonstracao.js" defer></script>
+  <link rel="stylesheet" href="miolos.css">
+  <style>
+    #grade-de-miolos [hidden] { display: none !important; }
+    #grade-de-miolos .miolo-card__quadro { aspect-ratio: 1; overflow: hidden; }
+    #grade-de-miolos .miolo-card__quadro img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    #grade-de-miolos .miolo-card__progresso { display: block; height: 100%; background: #7255a8; transform-origin: left; }
+  </style>
+</head>
+
+<body>
+  <!-- FAIXA FIXA DE OFERTA -->
+  <header class="barra-oferta">
+    <strong>Garanta a oferta hoje</strong>
+    <span aria-hidden="true">·</span>
+    <time id="data-oferta"></time>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" aria-labelledby="titulo-hero">
+      <div class="hero__conteudo">
+        <p class="marca">Encadernação Lucrativa</p>
+
+        <h1 id="titulo-hero">
+          +260 capas &amp; +60 miolos
+          <span>em um único catálogo interativo.</span>
+        </h1>
+
+        <p class="hero__descricao">
+          Uma coleção digital de capas por profissão e miolos para agendas
+          datadas, permanentes, jurídicas e de agendamento. Apresente os
+          modelos às suas clientes por link ou envie o catálogo em arquivo.
+        </p>
+
+        <a class="botao" href="#amostra">
+          Ver amostra da coleção
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- CARROSSEL DE CAPAS -->
+      <figure
+        class="amostra"
+        id="amostra"
+        aria-labelledby="titulo-amostra"
+      >
+        <div class="amostra__painel" id="painel-capas">
+          <img
+            src="imagens/confeitaria.webp"
+            alt="Capa de Confeitaria"
+            width="330"
+            height="380"
+          >
+
+          <img
+            src="imagens/nutricao.webp"
+            alt="Capa de Nutrição"
+            width="330"
+            height="380"
+          >
+
+          <img
+            src="imagens/estetica.webp"
+            alt="Capa de Estética"
+            width="330"
+            height="380"
+          >
+        </div>
+
+        <div class="amostra__trilho" aria-hidden="true">
+          <span id="barra-progresso"></span>
+        </div>
+
+        <figcaption class="amostra__rodape">
+          <div class="amostra__legenda">
+            <strong id="titulo-amostra">Amostra da coleção</strong>
+            <p id="nomes-capas">Confeitaria · Nutrição · Estética</p>
+          </div>
+
+          <div
+            class="controles"
+            role="group"
+            aria-label="Controles da amostra"
+          >
+            <button
+              type="button"
+              id="amostra-anterior"
+              aria-label="Ver amostra anterior"
+              title="Amostra anterior"
+            >
+              ←
+            </button>
+
+            <button
+              type="button"
+              id="amostra-pausa"
+              aria-label="Pausar troca automática"
+              title="Pausar troca automática"
+            >
+              Ⅱ
+            </button>
+
+            <button
+              type="button"
+              id="amostra-proxima"
+              aria-label="Ver próxima amostra"
+              title="Próxima amostra"
+            >
+              →
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- NÚMEROS DA COLEÇÃO -->
+    <section class="colecao-numeros" aria-label="A coleção em números">
+      <div class="container colecao-numeros__lista">
+        <div>
+          <strong>260+</strong>
+          <span>capas na coleção</span>
+        </div>
+
+        <div>
+          <strong>66</strong>
+          <span>profissões e temas</span>
+        </div>
+
+        <div>
+          <strong>11</strong>
+          <span>áreas no catálogo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMONSTRAÇÃO DO CATÁLOGO -->
+    <section
+      class="demo"
+      id="como-funciona"
+      aria-labelledby="demo-titulo"
+    >
+      <div class="container demo__layout">
+        <div class="demo__introducao">
+          <p class="marca">Por dentro do catálogo</p>
+
+          <h2 id="demo-titulo">
+            Veja como sua cliente
+            <span>escolhe uma capa.</span>
+          </h2>
+
+          <p class="demo__descricao">
+            Sua cliente pediu uma agenda de Administração.
+            Acompanhe o caminho que ela faz até escolher o modelo.
+          </p>
+        </div>
+
+        <!-- Box com legenda e barra. No mobile, vem antes do celular. -->
+        <article
+          class="demo__passo"
+          aria-label="Passo a passo do catálogo"
+        >
+          <div class="demo__cabecalho">
+            <p class="demo__contador" id="demo-contador">
+              Passo 1 de 5
+            </p>
+
+            <div
+              class="demo__controles"
+              role="group"
+              aria-label="Navegar pelos passos"
+            >
+              <button
+                type="button"
+                id="demo-voltar"
+                aria-label="Voltar um passo"
+                disabled
+              >
+                ←
+              </button>
+
+              <button type="button" id="demo-proximo">
+                Próximo →
+              </button>
+            </div>
+          </div>
+
+          <div class="demo__trilho" aria-hidden="true">
+            <span id="demo-progresso"></span>
+          </div>
+
+          <h3 id="demo-passo-titulo">Abra o catálogo</h3>
+
+          <p class="demo__legenda" id="demo-legenda">
+            Sua cliente abre o catálogo que recebeu pelo WhatsApp.
+          </p>
+
+          <blockquote class="demo__mensagem" id="demo-mensagem" hidden>
+            “Quero a capa de Administração, modelo 2.”
+          </blockquote>
+        </article>
+
+        <!-- O print muda junto com a legenda a cada cinco segundos. -->
+        <div class="demo__celular">
+          <img
+            id="demo-print"
+            src="imagens/passo-1.webp"
+            alt="Capa do catálogo com o botão Abrir catálogo."
+            width="360"
+            height="640"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+<!-- VITRINE DE CAPAS -->
+<section class="vitrine container" id="modelos" aria-labelledby="vitrine-titulo" >
+  <div class="vitrine__cabecalho">
+    <p class="marca">Capas por profissão</p>
+
+    <h2 id="vitrine-titulo">
+      Veja alguns dos modelos que você encontra
+      <span>no catálogo.</span>
+    </h2>
+  </div>
+
+  <div class="vitrine__grade">
+    <figure class="vitrine__modelo">
+      <img src="imagens/confeitaria.webp" alt="Capa de Confeitaria" loading="lazy">
+      <figcaption>Confeitaria</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/nutricao.webp" alt="Capa de Nutrição" loading="lazy">
+      <figcaption>Nutrição</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/estetica.webp" alt="Capa de Estética" loading="lazy">
+      <figcaption>Estética</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/farmacia.webp" alt="Capa de Farmácia" loading="lazy">
+      <figcaption>Farmácia</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/musica.webp" alt="Capa de Música" loading="lazy">
+      <figcaption>Música</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/professora.webp" alt="Capa de Professora" loading="lazy">
+      <figcaption>Professora</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/psicologia.webp" alt="Capa de Psicologia" loading="lazy">
+      <figcaption>Psicologia</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/costura.webp" alt="Capa de Corte e Costura" loading="lazy">
+      <figcaption>Corte e Costura</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/turismo.webp" alt="Capa de Guia de Turismo" loading="lazy">
+      <figcaption>Guia de Turismo</figcaption>
+    </figure>
+
+    <figure class="vitrine__modelo">
+      <img src="imagens/biotecnologia.webp" alt="Capa de Biotecnologia" loading="lazy">
+      <figcaption>Biotecnologia</figcaption>
+    </figure>
+  </div>
+
+  <!-- Card em toda a largura, abaixo dos dez modelos -->
+  <div class="vitrine__resumo">
+    <p>Esses são só alguns dos modelos.</p>
+    <h3>No catálogo completo, você encontra <strong>mais de 260 opções de capas.</strong></h3>
+  </div>
+</section>
+<!-- ATENDIMENTO: DA ESCOLHA DA CLIENTE À PRODUÇÃO -->
+<section
+  class="atendimento"
+  id="como-atender"
+  aria-labelledby="atendimento-titulo"
+>
+  <div class="container">
+    <div class="atendimento__cabecalho">
+      <p class="marca">No atendimento</p>
+
+      <h2 id="atendimento-titulo">
+        Sua cliente escolhe.
+        <span>Você encontra a arte.</span>
+      </h2>
+    </div>
+
+    <div class="atendimento__grade">
+
+      <!-- CARD 1: imagem da cliente escolhendo no catálogo -->
+      <article class="atendimento__card">
+        <div class="atendimento__foto">
+        
+            <img
+              src="imagens/cliente-escolhendo-capa.png"
+              alt="Cliente vendo as capas de Administração no celular."
+              width="720"
+              height="540"
+              loading="lazy"
+            >
+          <p class="atendimento__previa">
+            Prévia da imagem
+            <strong>Cliente escolhendo a capa no celular</strong>
+          </p>
+        </div>
+
+        <div class="atendimento__conteudo">
+          <h3>Catálogo para apresentar</h3>
+
+          <p>
+            Envie o catálogo pelo WhatsApp. Sua cliente encontra a profissão,
+            compara as capas e te diz qual modelo quer na encomenda.
+          </p>
+
+          <blockquote class="atendimento__exemplo">
+            “Quero a de Administração, modelo 2.”
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- CARD 2: imagem da papeleira encontrando a mesma capa -->
+      <article class="atendimento__card">
+        <div class="atendimento__foto atendimento__foto--acervo">
+          
+            <img
+              src="imagens/papeleira-encontrando-arte.png"
+              alt="Papeleira localizando a arte de Administração, modelo 2, no acervo."
+              width="720"
+              height="540"
+              loading="lazy"
+            >
+          
+          <p class="atendimento__previa">
+            Prévia da imagem
+            <strong>Papeleira encontrando a arte no acervo</strong>
+          </p>
+        </div>
+
+        <div class="atendimento__conteudo">
+          <h3>Acervo para produzir</h3>
+
+          <p>
+            Com a escolha da cliente em mãos, você abre a pasta da profissão,
+            localiza o modelo pelo número e separa a arte para produzir.
+          </p>
+
+          <p class="atendimento__exemplo atendimento__exemplo--arquivo">
+            <span aria-hidden="true">↳</span>
+            Administração · Modelo 2
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<section
+  class="colecao-miolos"
+  id="miolos"
+  aria-labelledby="colecao-miolos-titulo"
+>
+  <div class="container">
+    <div class="colecao-miolos__cabecalho">
+      <p class="marca">Dentro do plano Premium</p>
+
+      <h2 id="colecao-miolos-titulo">
+        Mais de 60 modelos de
+        <span>miolos de agendas.</span>
+      </h2>
+
+      <p>
+        Veja as páginas por dentro. Cada categoria reúne uma seleção
+        de prévias para você conhecer os modelos.
+      </p>
+    </div>
+
+
+    <div class="colecao-miolos__grade" id="grade-de-miolos">
+      <article class="miolo-card">
+        <div class="miolo-card__quadro">
+          <img src="imagens/miolos/juridica-1.webp" alt="Agendas jurídicas, prévia 1">
+          <img src="imagens/miolos/juridica-2.webp" alt="Agendas jurídicas, prévia 2" hidden>
+          <img src="imagens/miolos/juridica-3.webp" alt="Agendas jurídicas, prévia 3" hidden>
+          <img src="imagens/miolos/juridica-4.webp" alt="Agendas jurídicas, prévia 4" hidden>
+          <img src="imagens/miolos/juridica-5.webp" alt="Agendas jurídicas, prévia 5" hidden>
+        </div>
+        <div class="miolo-card__trilho" aria-hidden="true"><span class="miolo-card__progresso"></span></div>
+        <div class="miolo-card__conteudo">
+          <h3>Agendas jurídicas</h3>
+          <p>Modelos para organizar prazos, compromissos e a rotina do escritório.</p>
+          <div class="miolo-card__controles" hidden>
+            <span class="miolo-card__contador">1 de 5</span>
+            <div class="miolo-card__indicadores" role="group" aria-label="Prévias de Agendas jurídicas"></div>
+          </div>
+        </div>
+      </article>
+      <article class="miolo-card">
+        <div class="miolo-card__quadro">
+          <img src="imagens/miolos/agendamento-1.webp" alt="Agendamentos, prévia 1">
+          <img src="imagens/miolos/agendamento-2.webp" alt="Agendamentos, prévia 2" hidden>
+          <img src="imagens/miolos/agendamento-3.webp" alt="Agendamentos, prévia 3" hidden>
+          <img src="imagens/miolos/agendamento-4.webp" alt="Agendamentos, prévia 4" hidden>
+          <img src="imagens/miolos/agendamento-5.webp" alt="Agendamentos, prévia 5" hidden>
+        </div>
+        <div class="miolo-card__trilho" aria-hidden="true"><span class="miolo-card__progresso"></span></div>
+        <div class="miolo-card__conteudo">
+          <h3>Agendamentos</h3>
+          <p>Páginas para anotar horários, atendimentos e compromissos do dia.</p>
+          <div class="miolo-card__controles" hidden>
+            <span class="miolo-card__contador">1 de 5</span>
+            <div class="miolo-card__indicadores" role="group" aria-label="Prévias de Agendamentos"></div>
+          </div>
+        </div>
+      </article>
+      <article class="miolo-card">
+        <div class="miolo-card__quadro">
+          <img src="imagens/miolos/datada-1.webp" alt="Agendas datadas, prévia 1">
+          <img src="imagens/miolos/datada-2.webp" alt="Agendas datadas, prévia 2" hidden>
+          <img src="imagens/miolos/datada-3.webp" alt="Agendas datadas, prévia 3" hidden>
+          <img src="imagens/miolos/datada-4.webp" alt="Agendas datadas, prévia 4" hidden>
+          <img src="imagens/miolos/datada-5.webp" alt="Agendas datadas, prévia 5" hidden>
+        </div>
+        <div class="miolo-card__trilho" aria-hidden="true"><span class="miolo-card__progresso"></span></div>
+        <div class="miolo-card__conteudo">
+          <h3>Agendas datadas</h3>
+          <p>Opções de um ou dois dias por página, com ou sem horários.</p>
+          <div class="miolo-card__controles" hidden>
+            <span class="miolo-card__contador">1 de 5</span>
+            <div class="miolo-card__indicadores" role="group" aria-label="Prévias de Agendas datadas"></div>
+          </div>
+        </div>
+      </article>
+      <article class="miolo-card">
+        <div class="miolo-card__quadro">
+          <img src="imagens/miolos/permanente-1.webp" alt="Agendas permanentes, prévia 1">
+          <img src="imagens/miolos/permanente-2.webp" alt="Agendas permanentes, prévia 2" hidden>
+          <img src="imagens/miolos/permanente-3.webp" alt="Agendas permanentes, prévia 3" hidden>
+          <img src="imagens/miolos/permanente-4.webp" alt="Agendas permanentes, prévia 4" hidden>
+          <img src="imagens/miolos/permanente-5.webp" alt="Agendas permanentes, prévia 5" hidden>
+        </div>
+        <div class="miolo-card__trilho" aria-hidden="true"><span class="miolo-card__progresso"></span></div>
+        <div class="miolo-card__conteudo">
+          <h3>Agendas permanentes</h3>
+          <p>Miolos para começar em qualquer época do ano, com um ou dois dias por página.</p>
+          <div class="miolo-card__controles" hidden>
+            <span class="miolo-card__contador">1 de 5</span>
+            <div class="miolo-card__indicadores" role="group" aria-label="Prévias de Agendas permanentes"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<script src="miolos.js" defer></script>
+
+<!-- BÔNUS DO PLANO PREMIUM -->
+<section
+  class="bonus-premium"
+  id="bonus-premium"
+  aria-labelledby="bonus-premium-titulo"
+>
+  <div class="container">
+    <div class="bonus-premium__cabecalho">
+      <p class="marca">Bônus do plano Premium</p>
+
+      <h2 id="bonus-premium-titulo">
+        Veja o que você vai receber
+        <span>no Plano Premium.</span>
+      </h2>
+
+      <p class="bonus-premium__introducao">
+        Além das capas por profissão, você recebe materiais para criar
+        agendas, apresentar os modelos às clientes e preparar seus orçamentos.
+      </p>
+    </div>
+
+    <div class="bonus-premium__grade">
+
+      <!-- BÔNUS 01 | Foto: imagens/bonus-01.webp -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-01.png"
+            alt="Dois catálogos editáveis no Canva"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 01
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 01</p>
+          <h3>2 catálogos editáveis no Canva</h3>
+          <p class="bonus-card__descricao">
+            Adicione o logo, as cores e o contato da sua papelaria.
+            Escolha os modelos que deseja apresentar e monte um catálogo
+            com a sua identidade.
+          </p>
+        </div>
+      </article>
+
+      <!-- BÔNUS 02 | Foto: imagens/bonus-02.webp -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-02.png"
+            alt="Três temas para criar agendas de profissões"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 02
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 02</p>
+          <h3>6 temas para criar capas de agendas por profissão</h3>
+          <p class="bonus-card__descricao">
+            Com esses 6 temas, você tem mais de 200 opções para criar capas de agendas personalizadas. Combine os fundos e os ícones de cada profissão para montar novos modelos e ampliar o catálogo da sua papelaria.
+          </p>
+        </div>
+      </article>
+
+      <!-- BÔNUS 03 | Foto: imagens/bonus-03.webp -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-03.png"
+            alt="Tabela de precificação de capas 2027"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 03
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 03</p>
+          <h3>Tabela de precificação de capas 2027</h3>
+          <p class="bonus-card__descricao">
+            Consulte a tabela ao montar um orçamento e definir quanto
+            cobrar pelas capas que você produz na sua papelaria.
+          </p>
+        </div>
+      </article>
+
+      <!-- BÔNUS 04 | Foto: imagens/bonus-04.png -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-04.png"
+            alt="Coleção de Mini Agendas A6 2027"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 04
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 04</p>
+          <h3>Mini Agendas A6 2027</h3>
+          <p class="bonus-card__descricao">
+            Amplie sua coleção de 2027 com agendas em formato A6,
+            uma opção compacta para a cliente levar na bolsa.
+          </p>
+        </div>
+      </article>
+
+      <!-- BÔNUS 05 | Foto: imagens/bonus-05.png -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-05.png"
+            alt="Seleção de miolos de agendas do plano Premium"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 05
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 05</p>
+          <h3>Mais de 60 modelos de miolos</h3>
+          <p class="bonus-card__descricao">
+            Combine a capa escolhida com um miolo de agendamento, jurídico,
+            datado ou permanente. Há opções de um ou dois dias por página.
+          </p>
+
+          <a class="bonus-card__link" href="#miolos">
+            Ver as prévias dos miolos <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- BÔNUS 06 | Foto: imagens/bonus-06.png -->
+      <article class="bonus-card">
+        <div class="bonus-card__foto">
+          <img
+            src="imagens/bonus-06.png"
+            alt="Acervo de arquivos para produção das encomendas"
+            width="1080"
+            height="1080"
+            loading="lazy"
+            onerror="this.hidden = true"
+          >
+          <span class="bonus-card__reserva" aria-hidden="true">
+            Imagem do bônus 06
+          </span>
+        </div>
+
+        <div class="bonus-card__conteudo">
+          <p class="bonus-card__numero">Bônus 06</p>
+          <h3>Acesso ao acervo de produção</h3>
+          <p class="bonus-card__descricao">
+            A cliente escolheu “Administração, modelo 2”? Localize a arte
+            correspondente no acervo e separe o arquivo para produzir
+            a encomenda.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- As próximas seções do site entram aqui. -->
+ 
+<!-- As próximas seções do site entram aqui. --><!-- OFERTAS -->
+<section class="ofertas" id="planos" aria-labelledby="ofertas-titulo">
+  <div class="container">
+
+    <div class="ofertas__cabecalho">
+      <p class="marca">Escolha sua coleção</p>
+
+      <h2 id="ofertas-titulo">
+        Qual coleção combina
+        <span>com a sua papelaria?</span>
+      </h2>
+    </div>
+
+    <div class="ofertas__grade">
+
+      <!-- COLEÇÃO ESSENCIAL -->
+      <article class="plano" aria-labelledby="essencial-titulo">
+        <div class="plano__topo">
+          <h3 id="essencial-titulo">Coleção Essencial</h3>
+
+          <p class="plano__descricao">
+            Para quem já tem os miolos e quer oferecer mais opções de capas.
+          </p>
+
+          <p class="plano__preco">
+            <span>R$</span> 17,90
+          </p>
+        </div>
+
+        <ul class="plano__itens">
+          <li>Seleção de <strong>200 capas de profissões</strong></li>
+          <li>Catálogo interativo com as 200 capas</li>
+          <li>Arquivos das capas da seleção para produzir</li>
+
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            2 catálogos editáveis no Canva
+          </li>
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            3 temas para criar agendas de profissões
+          </li>
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            Tabela de precificação de capas 2027
+          </li>
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            Mini Agendas A6 2027
+          </li>
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            Mais de 60 modelos de miolos
+          </li>
+          <li class="fora">
+            <span class="plano__sr">Não incluído: </span>
+            Acesso ao acervo completo de produção
+          </li>
+        </ul>
+
+        <div class="plano__compra">
+          <div class="plano__condicoes">
+            <p>Acesso imediato via WhatsApp.</p>
+            <p>Pagamento único.</p>
+          </div>
+
+          <!-- Troque o # pelo link de pagamento da Coleção Essencial -->
+          <a class="plano__botao" href="#">
+            Quero a Coleção Essencial
+          </a>
+
+          <a class="plano__upgrade" href="#colecao-premium">
+            Por mais <strong>R$ 12,00</strong>, leve a
+            <strong>Coleção Premium</strong> com todos os bônus.
+          </a>
+        </div>
+      </article>
+
+      <!-- COLEÇÃO PREMIUM -->
+      <article
+        class="plano plano--premium"
+        id="colecao-premium"
+        aria-labelledby="premium-titulo"
+      >
+        <span class="plano__selo">
+          <span aria-hidden="true">★</span> Mais escolhido
+        </span>
+
+        <div class="plano__topo">
+          <h3 id="premium-titulo">Coleção Premium</h3>
+
+          <p class="plano__descricao">
+            Para oferecer a agenda por fora e por dentro, com capas,
+            miolos e todos os bônus.
+          </p>
+
+          <p class="plano__preco">
+            <span>R$</span> 29,90
+          </p>
+        </div>
+
+        <ul class="plano__itens">
+          <li>Coleção com <strong>mais de 260 capas de profissões</strong></li>
+          <li>Catálogo interativo completo de capas e miolos</li>
+          <li>Arquivos das capas da coleção para produzir</li>
+          <li>2 catálogos editáveis no Canva</li>
+          <li>3 temas para criar agendas de profissões</li>
+          <li>Tabela de precificação de capas 2027</li>
+          <li>Mini Agendas A6 2027</li>
+          <li>Mais de 60 modelos de miolos</li>
+          <li>Acesso ao acervo completo de produção</li>
+        </ul>
+
+        <div class="plano__compra">
+          <div class="plano__condicoes">
+            <p>Acesso imediato via WhatsApp.</p>
+            <p>Pagamento único.</p>
+          </div>
+
+          <!-- Troque o # pelo link de pagamento da Coleção Premium -->
+          <a class="plano__botao" href="#">
+            Quero a Coleção Premium
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+    <!-- PERGUNTAS FREQUENTES -->
+    <section
+      class="perguntas"
+      id="perguntas"
+      aria-labelledby="perguntas-titulo"
+    >
+      <div class="container perguntas__layout">
+
+        <div class="perguntas__cabecalho">
+          <p class="marca">Perguntas frequentes</p>
+
+          <h2 id="perguntas-titulo">
+            Ficou com
+            <span>alguma dúvida?</span>
+          </h2>
+
+          <p class="perguntas__introducao">
+            Confira como funciona a compra, o que vem em cada coleção
+            e qual catálogo enviar para sua cliente.
+          </p>
+        </div>
+
+        <div class="perguntas__lista">
+
+          <details class="perguntas__item" open>
+            <summary>Eu pago uma vez ou é assinatura?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                O pagamento é único, sem mensalidade.
+                A <strong>Coleção Essencial custa R$ 17,90</strong> e a
+                <strong>Coleção Premium custa R$ 29,90</strong>.
+                Você escolhe a coleção e paga uma única vez.
+              </p>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Como e quando recebo meu acesso?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                Assim que o pagamento for confirmado, você recebe o acesso
+                à coleção escolhida pelo WhatsApp. O material é digital:
+                você recebe o catálogo e os arquivos para usar na sua papelaria.
+              </p>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Qual é a diferença entre a Essencial e a Premium?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                A <strong>Essencial</strong> inclui uma seleção de 200 capas,
+                o catálogo para apresentar esses modelos e os respectivos
+                arquivos para produção.
+              </p>
+              <p>
+                A <strong>Premium</strong> reúne mais de 260 capas, mais de
+                60 miolos e os bônus, incluindo dois catálogos editáveis no
+                Canva. A diferença entre as coleções é de <strong>R$ 12,00</strong>.
+              </p>
+              <a href="#planos">Comparar as coleções ↑</a>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Qual material eu envio para a minha cliente?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                Envie o <strong>catálogo de apresentação</strong>. Você pode
+                compartilhar o link ou mandar o arquivo do catálogo pelo
+                WhatsApp. Sua cliente vê as prévias e escolhe o modelo.
+                O acesso ao acervo de produção fica com você.
+              </p>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Como encontro a capa que minha cliente escolheu?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                Peça que ela te mande a <strong>profissão e o número do
+                modelo</strong>, por exemplo, “Administração, modelo 2”.
+                A numeração recomeça em cada profissão. Com essas duas
+                informações, você encontra a arte correspondente no acervo.
+              </p>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Quais tipos de miolos vêm na Coleção Premium?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                São quatro categorias: <strong>agendamentos, agendas jurídicas,
+                agendas datadas e agendas permanentes</strong>. Entre as
+                datadas e permanentes, você encontra versões de um ou dois
+                dias por página, com ou sem horários.
+              </p>
+              <a href="#miolos">Ver as prévias dos miolos ↑</a>
+            </div>
+          </details>
+
+          <details class="perguntas__item">
+            <summary>Posso colocar a marca da minha papelaria no catálogo?</summary>
+            <div class="perguntas__resposta">
+              <p>
+                Sim. A Coleção Premium inclui <strong>dois catálogos editáveis
+                no Canva</strong>. Você pode personalizar a apresentação com
+                o logo, as cores e o contato da sua papelaria antes de enviar
+                às clientes.
+              </p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA FINAL -->
+    <section
+      class="chamada-final"
+      aria-labelledby="chamada-final-titulo"
+    >
+      <div class="container chamada-final__painel">
+        <div class="chamada-final__conteudo">
+          <h2 id="chamada-final-titulo">
+            Sua próxima encomenda começa
+            com a escolha da capa.
+          </h2>
+
+          <p>
+            Escolha a Essencial para apresentar suas capas ou leve a Premium
+            para oferecer também os miolos.
+          </p>
+        </div>
+
+        <div class="chamada-final__acao">
+          <a class="chamada-final__botao" href="#planos">
+            Escolher minha coleção
+            <span aria-hidden="true">↑</span>
+          </a>
+
+          <p>A partir de R$ 17,90 · Pagamento único</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape-site">
+    <div class="container rodape-site__conteudo">
+
+      <div class="rodape-site__marca">
+        <strong>Encadernação Lucrativa</strong>
+        <p>Cada Profissão, Uma Capa</p>
+      </div>
+
+      <nav class="rodape-site__links" aria-label="Navegação do rodapé">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#modelos">Capas</a>
+        <a href="#miolos">Miolos</a>
+        <a href="#planos">Coleções</a>
+      </nav>
+
+    </div>
+
+    <div class="container rodape-site__base">
+      <small>© Encadernação Lucrativa</small>
+      <small>Produto digital para encadernação e papelaria personalizada.</small>
+    </div>
+  </footer>
+</body>
+</html>
+
